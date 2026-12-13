@@ -1,24 +1,19 @@
 {
-  "versionCode": 51,
-  "versionName": "1.2.47",
-  "publishedAt": "2026-11-27T12:31:41+08:00",
+  "versionCode": 53,
+  "versionName": "1.2.49",
+  "publishedAt": "2026-12-13T15:44:41+08:00",
   "notes": [
-    "应用内检查更新，可自行选择更新或稍后",
-    "更新包下载后校验 SHA-256 与签名",
-    "新增黑底玫红更新与下载进度弹窗"
+    "主页新增本周三格条、今日状态行与上次训练回顾",
+    "睡眠联动：睡眠不足时首页恢复卡给出休息建议",
+    "运动消耗预测支持区间展示"
   ],
   "force": false,
   "minSupportedVersionCode": 1,
   "assets": {
     "arm64-v8a": {
-      "url": "https://github.com/Fansiger/nude-gym-updates/releases/download/v1.2.47/Nude-1.2.47-arm64-v8a.apk",
-      "sha256": "3385B0CC8F056A754BC2F3B0449C3831617E51D9040A4939AEF4B5513A2363EB",
-      "size": 105117566
-    },
-    "x86_64": {
-      "url": "https://github.com/Fansiger/nude-gym-updates/releases/download/v1.2.47/Nude-1.2.47-x86_64.apk",
-      "sha256": "A928061803F320C95748E5E10D78C66CB6D67D0DF1BAD7B53029ED742E501702",
-      "size": 106023633
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K6QgbenESoItISx2ptFcjjaGnRb",
+      "sha256": "FE61F6A5F64BEF052056DF7A5A5AEB7243CB15317114E7274D0C8D607A311D9B",
+      "size": 105314340
     }
   }
 }
