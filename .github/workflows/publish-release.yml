@@ -1,0 +1,72 @@
+name: publish-release
+
+on:
+  push:
+    paths:
+      - release-request.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and verify
+        run: |
+          set -euo pipefail
+          V=$(jq -r '.version' release-request.json)
+          for ABI in arm64-v8a x86_64; do
+            URLS=$(jq -r --arg abi "$ABI" '.assets[$abi].parts // ([.assets[$abi].url] | map(select(. != null))) | .[]' release-request.json)
+            if [ -z "$URLS" ]; then
+              echo "skip $ABI"
+              continue
+            fi
+            SHA=$(jq -r --arg abi "$ABI" '.assets[$abi].sha256' release-request.json | tr 'a-f' 'A-F')
+            NAME="Nude-${V}-${ABI}.apk"
+            rm -f "$NAME"
+            for U in $URLS; do
+              echo "fetch $U"
+              curl -fL --retry 5 --retry-delay 5 --retry-all-errors --max-time 2400 "$U" >> "$NAME"
+            done
+            ACT=$(sha256sum "$NAME" | cut -d' ' -f1 | tr 'a-f' 'A-F')
+            if [ "$ACT" != "$SHA" ]; then
+              echo "SHA mismatch: $ACT != $SHA"
+              exit 1
+            fi
+            echo "$NAME $(stat -c%s "$NAME") $ACT"
+          done
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          V=$(jq -r '.version' release-request.json)
+          BODY=$(jq -r '.notes | map("- " + .) | join("\n")' release-request.json)
+          FILES="Nude-${V}-arm64-v8a.apk"
+          if [ -f "Nude-${V}-x86_64.apk" ]; then
+            FILES="$FILES Nude-${V}-x86_64.apk"
+          fi
+          if gh release view "v${V}" >/dev/null 2>&1; then
+            gh release upload "v${V}" $FILES --clobber
+          else
+            gh release create "v${V}" --title "Nude ${V}" --notes "$BODY" $FILES
+          fi
+
+      - name: Update feed
+        run: |
+          set -euo pipefail
+          python3 scripts/update_feed.py
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add update.json
+          git diff --cached --quiet || git commit -m "feed: $(jq -r '.version' release-request.json)"
+          git push
