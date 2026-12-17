@@ -1,0 +1,22 @@
+{
+  "version": "1.2.50",
+  "versionCode": 54,
+  "force": false,
+  "notes": [
+    "主页新增本周三格条、今日状态行与上次训练回顾",
+    "睡眠联动：睡眠不足时首页恢复卡给出休息建议",
+    "运动消耗预测支持区间展示",
+    "应用内检查更新可直接下载安装"
+  ],
+  "assets": {
+    "arm64-v8a": {
+      "parts": [
+        "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LUUIbRUGVoexPIxeBrrcFF6hngd",
+        "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NrlBb0ONgobWwdxpYBPcIKMPnfc",
+        "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OuYHbcuEsoeUwOxLmcociNu9nJd"
+      ],
+      "sha256": "3BE76DD5A51B74887D042EDCF32A3430D72C6C2A2D67CFCF48AA7FE12130A254",
+      "size": 105314788
+    }
+  }
+}
